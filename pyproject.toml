@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "library-expert"
+version = "0.1.0"
+description = "Local documentation agent for LangChain ecosystem with auto-updates, version tracking, and Cursor MCP integration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "anthropic",
+    "chromadb",
+    "sentence-transformers",
+    "typer[all]",
+    "rich",
+    "gitpython",
+    "pyyaml",
+    "mcp",
+    "markdown-it-py",
+    "beautifulsoup4",
+    "httpx",
+    "pydantic>=2.0",
+    "weasyprint",
+    "pygments",
+]
+
+[project.scripts]
+library-expert = "library_expert.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

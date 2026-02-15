@@ -1,0 +1,136 @@
+# Library Expert Configuration
+# ----------------------------
+
+# Global settings
+settings:
+  data_dir: "data"
+  output_dir: "output"
+  vectordb_dir: "vectordb"
+  keyword_index_dir: "keyword_index"
+  embedding_model: "all-MiniLM-L6-v2"
+  context_token_threshold: 500000  # Max tokens before trimming by relevance
+  cross_ref_depth: 1               # Hops in cross-reference graph expansion
+  daily_update_time: "03:00"       # Time for daily scheduled updates (HH:MM)
+
+# Library definitions
+libraries:
+  langchain:
+    display_name: "LangChain"
+    doc_format: "mdx"
+    docs_repo: "https://github.com/langchain-ai/docs.git"
+    docs_path: "src/oss/langchain"
+    snippets_path: "src/snippets"
+    source_repo: "https://github.com/langchain-ai/langchain.git"
+    source_paths:
+      - "libs/core/langchain_core"
+      - "libs/langchain/langchain_classic"
+      - "libs/partners/anthropic"
+      - "libs/partners/openai"
+    releases_api: "https://api.github.com/repos/langchain-ai/langchain/releases"
+    pypi_packages:
+      - "langchain"
+      - "langchain-core"
+      - "langchain-anthropic"
+      - "langchain-openai"
+
+  langgraph:
+    display_name: "LangGraph"
+    doc_format: "mdx"
+    docs_repo: "https://github.com/langchain-ai/docs.git"
+    docs_path: "src/oss/langgraph"
+    snippets_path: "src/snippets"
+    source_repo: "https://github.com/langchain-ai/langgraph.git"
+    source_paths:
+      - "libs/langgraph/langgraph"
+    releases_api: "https://api.github.com/repos/langchain-ai/langgraph/releases"
+    pypi_packages:
+      - "langgraph"
+
+  deepagents:
+    display_name: "Deep Agents"
+    doc_format: "mdx"
+    docs_repo: "https://github.com/langchain-ai/docs.git"
+    docs_path: "src/oss/deepagents"
+    snippets_path: "src/snippets"
+    source_repo: "https://github.com/langchain-ai/deepagents.git"
+    source_paths:
+      - "deepagents"
+    releases_api: "https://api.github.com/repos/langchain-ai/deepagents/releases"
+    pypi_packages:
+      - "deepagents"
+
+  django:
+    display_name: "Django"
+    doc_format: "rst"
+    docs_repo: "https://github.com/django/django.git"
+    docs_path: "docs"
+    snippets_path: ""
+    source_repo: "https://github.com/django/django.git"
+    source_paths:
+      - "django"
+    releases_api: "https://api.github.com/repos/django/django/releases"
+    pypi_packages:
+      - "django"
+
+  react:
+    display_name: "React"
+    doc_format: "mdx"
+    docs_repo: "https://github.com/reactjs/react.dev.git"
+    docs_path: "src/content"
+    snippets_path: ""
+    source_repo: "https://github.com/facebook/react.git"
+    source_paths: []  # JS/TS source -- Python AST parser can't process these
+    releases_api: "https://api.github.com/repos/facebook/react/releases"
+    pypi_packages: []  # npm, not pip
+
+  modal:
+    display_name: "Modal"
+    doc_format: "llms_txt"
+    docs_url: "https://modal.com/llms-full.txt"
+    source_repo: "https://github.com/modal-labs/modal-client.git"
+    source_paths:
+      - "modal"
+    releases_api: "https://api.github.com/repos/modal-labs/modal-client/releases"
+    pypi_packages:
+      - "modal"
+
+  unsloth:
+    display_name: "Unsloth"
+    doc_format: "llms_txt"
+    docs_url: "https://docs.unsloth.ai/llms.txt"
+    source_repo: "https://github.com/unslothai/unsloth.git"
+    source_paths:
+      - "unsloth"
+    releases_api: "https://api.github.com/repos/unslothai/unsloth/releases"
+    pypi_packages:
+      - "unsloth"
+
+# Repos to clone (deduplicated -- docs repo is shared)
+repos:
+  docs:
+    url: "https://github.com/langchain-ai/docs.git"
+    local_path: "data/repos/docs"
+  langchain-source:
+    url: "https://github.com/langchain-ai/langchain.git"
+    local_path: "data/repos/langchain-source"
+  langgraph-source:
+    url: "https://github.com/langchain-ai/langgraph.git"
+    local_path: "data/repos/langgraph-source"
+  deepagents-source:
+    url: "https://github.com/langchain-ai/deepagents.git"
+    local_path: "data/repos/deepagents-source"
+  django-source:
+    url: "https://github.com/django/django.git"
+    local_path: "data/repos/django-source"
+  react-docs:
+    url: "https://github.com/reactjs/react.dev.git"
+    local_path: "data/repos/react-docs"
+  modal-source:
+    url: "https://github.com/modal-labs/modal-client.git"
+    local_path: "data/repos/modal-source"
+  modal-examples:
+    url: "https://github.com/modal-labs/modal-examples.git"
+    local_path: "data/repos/modal-examples"
+  unsloth-source:
+    url: "https://github.com/unslothai/unsloth.git"
+    local_path: "data/repos/unsloth-source"

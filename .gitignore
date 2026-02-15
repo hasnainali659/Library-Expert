@@ -1,0 +1,25 @@
+# Data (cloned repos, processed docs - large)
+data/
+vectordb/
+keyword_index/
+
+# Output files (regenerated)
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+.venv/
+venv/
